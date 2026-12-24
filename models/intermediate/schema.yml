@@ -1,0 +1,8 @@
+version: 2
+models:
+  - name: int_order_payments
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: paid_amount
+        tests: [not_null]
