@@ -1,0 +1,29 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install validation dependencies
+        run: pip install pyyaml pillow
+      - name: Run local validation
+        run: python validation/run_validation.py
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Parse dbt YAML files
+        run: |
+          python - <<'PY'
+          import glob, yaml
+          for path in glob.glob('**/*.yml', recursive=True) + glob.glob('**/*.yaml', recursive=True):
+              if '.github' in path:
+                  continue
+              with open(path) as fh:
+                  yaml.safe_load(fh)
+              print('parsed', path)
+          PY
