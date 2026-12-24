@@ -1,0 +1,9 @@
+customer_id,customer_name,city,segment,signup_date
+C001,Ava Thompson,Austin,premium,2025-01-14
+C002,Liam Carter,Denver,retail,2025-02-03
+C003,Sofia Nguyen,Seattle,premium,2025-02-21
+C004,Noah Patel,Chicago,retail,2025-03-10
+C005,Mia Johnson,Miami,premium,2025-04-02
+C006,Ethan Brown,Portland,retail,2025-05-18
+C007,Isabella Garcia,Phoenix,premium,2025-06-07
+C008,Lucas Wilson,Nashville,retail,2025-07-25
