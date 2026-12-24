@@ -1,0 +1,155 @@
+{
+  "engine": "SQLite (local equivalent of the Snowflake dbt models; no live Snowflake run)",
+  "seed_rows": {
+    "raw_customers": 8,
+    "raw_products": 6,
+    "raw_orders": 18,
+    "raw_payments": 17
+  },
+  "completed_orders": 15,
+  "excluded_orders_by_status": {
+    "cancelled": 1,
+    "pending": 1,
+    "refunded": 1
+  },
+  "duplicate_payments_deduped": 1,
+  "units_sold": 25,
+  "gross_revenue": 2469.22,
+  "daily_revenue": [
+    {
+      "revenue_date": "2026-12-18",
+      "order_count": 3,
+      "units_sold": 4,
+      "gross_revenue": 528.89
+    },
+    {
+      "revenue_date": "2026-12-19",
+      "order_count": 3,
+      "units_sold": 5,
+      "gross_revenue": 563.35
+    },
+    {
+      "revenue_date": "2026-12-20",
+      "order_count": 2,
+      "units_sold": 3,
+      "gross_revenue": 253.95
+    },
+    {
+      "revenue_date": "2026-12-21",
+      "order_count": 3,
+      "units_sold": 8,
+      "gross_revenue": 509.68
+    },
+    {
+      "revenue_date": "2026-12-22",
+      "order_count": 4,
+      "units_sold": 5,
+      "gross_revenue": 613.35
+    }
+  ],
+  "top_product": {
+    "product_name": "Standing Desk",
+    "units_sold": 2,
+    "gross_revenue": 798.0
+  },
+  "top_customer": {
+    "customer_name": "Sofia Nguyen",
+    "order_count": 3,
+    "lifetime_value": 583.93
+  },
+  "data_quality_checks": [
+    {
+      "check": "unique stg_customers.customer_id",
+      "failures": 0,
+      "passed": true
+    },
+    {
+      "check": "unique stg_products.product_id",
+      "failures": 0,
+      "passed": true
+    },
+    {
+      "check": "unique stg_orders.order_id",
+      "failures": 0,
+      "passed": true
+    },
+    {
+      "check": "unique stg_payments.payment_id (after dedupe)",
+      "failures": 0,
+      "passed": true
+    },
+    {
+      "check": "unique int_order_payments.order_id",
+      "failures": 0,
+      "passed": true
+    },
+    {
+      "check": "unique fct_daily_revenue.revenue_date",
+      "failures": 0,
+      "passed": true
+    },
+    {
+      "check": "not_null key columns",
+      "failures": 0,
+      "passed": true
+    },
+    {
+      "check": "relationships orders->customers",
+      "failures": 0,
+      "passed": true
+    },
+    {
+      "check": "relationships orders->products",
+      "failures": 0,
+      "passed": true
+    },
+    {
+      "check": "relationships payments->orders",
+      "failures": 0,
+      "passed": true
+    },
+    {
+      "check": "accepted_values order status",
+      "failures": 0,
+      "passed": true
+    },
+    {
+      "check": "accepted_values customer segment",
+      "failures": 0,
+      "passed": true
+    },
+    {
+      "check": "accepted_values payment status",
+      "failures": 0,
+      "passed": true
+    },
+    {
+      "check": "singular: no negative daily revenue",
+      "failures": 0,
+      "passed": true
+    },
+    {
+      "check": "singular: payments match order totals",
+      "failures": 0,
+      "passed": true
+    }
+  ],
+  "checks_passed": 15,
+  "checks_total": 15,
+  "incremental": {
+    "new_orders": 2,
+    "new_revenue_date": "2026-12-23",
+    "new_day_orders": 2,
+    "new_day_revenue": 179.89,
+    "daily_rows_before": 5,
+    "daily_rows_after": 6,
+    "gross_revenue_before": 2469.22,
+    "gross_revenue_after": 2649.11
+  },
+  "snapshot": {
+    "changed_customers": 1,
+    "snapshot_rows": 9,
+    "current_rows": 8
+  },
+  "all_checks_passed": true
+}
